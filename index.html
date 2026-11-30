@@ -38,6 +38,21 @@
       font: 400 clamp(2.4rem, 8vw, 4.25rem)/1.05 Georgia, serif;
     }
     .message { margin: 0; color: #ead9dc; }
+
+.maintenance-credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  color: #ead9dc;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.maintenance-credit a { display: inline-block; }
+.maintenance-credit img { display: block; width: 6.5rem; height: auto; }
+.maintenance-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.maintenance-footer { margin-top: 1.75rem; }
+.maintenance-credit { justify-content: center; }
   </style>
 </head>
 <body>
@@ -45,6 +60,7 @@
     <p class="brand">IzzartDecor</p>
     <h1>Under maintenance</h1>
     <p class="message">We're making updates. Please check back soon.</p>
+    <footer class="maintenance-footer"><span class="maintenance-credit"><span>Website maintained by</span><a href="https://arunodaycare.com/" target="_blank" rel="noopener"><img src="arunodaycare-maintenance.png" alt="ArunodayCare" width="600" height="300" loading="lazy" decoding="async"></a></span></footer>
   </main>
 </body>
 </html>
