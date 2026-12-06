@@ -68,6 +68,7 @@ const form = document.querySelector('#enquiry');
 const brief = document.querySelector('#brief');
 const result = document.querySelector('#result');
 const status = document.querySelector('#status');
+const whatsapp = document.querySelector('#whatsapp');
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -80,7 +81,11 @@ form.addEventListener('submit', event => {
     'Details: ' + form.querySelector('#details').value,
   ].join('\n');
   result.hidden = false;
-  status.textContent = 'Your enquiry brief is ready to copy or download.';
+  const messageUrl = new URL(document.querySelector('.contact-link').href);
+  messageUrl.searchParams.set('text', brief.value);
+  whatsapp.href = messageUrl.href;
+  status.textContent = 'Review and send your prefilled enquiry in WhatsApp.';
+  whatsapp.click();
 });
 
 document.querySelector('#copy').addEventListener('click', async () => {
