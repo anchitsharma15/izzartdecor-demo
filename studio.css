@@ -553,3 +553,27 @@ footer a { color: var(--accent); text-decoration: underline; text-underline-offs
   .nav a, .btn, .menu, .tabs button { border: 1px solid ButtonText; }
   .tabs button[aria-pressed="true"], .solution button[aria-pressed="true"] { border: 2px solid Highlight; }
 }
+
+
+#project-filters[hidden], .more-photos[hidden], .project-card[hidden] { display: none; }
+.gallery-status { margin: -0.45rem 0 1rem; color: var(--muted); font-size: .875rem; }
+.more-photos { margin-top: 1.4rem; }
+.inspiration-section { padding-top: 0; }
+.inspiration-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inspiration-gallery .project-copy h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.collection-title { margin: 1.5rem 0 .85rem; }
+.collection-title:not(:first-of-type) { margin-top: 2.5rem; }
+.material-media.swatch { border: 1px solid var(--line); }
+
+.wood { background: repeating-linear-gradient(90deg, #9d7050 0 6px, #d0a982 7px 13px, #634232 15px 21px); }
+.marble { background: linear-gradient(126deg, #f4f1ec 15%, #e0d9d1 30%, #9b8e87 31%, #f5f2ee 32%, #dad5ce 53%, #a9a2a3 54%, #ebe7e4 56%); }
+.stone { background: repeating-linear-gradient(0deg, #8b857d 0, #aaa39b 23px, #c8beb1 26px, #776f65 29px); }
+.charcoal { background: repeating-linear-gradient(90deg, #393e45 0, #666c73 12px, #15191d 15px, #333841 19px); }
+.oak { background: repeating-linear-gradient(3deg, #b78b67, #e1c5a4 5px, #cca685 9px, #a27a58 11px); }
+.white { background: repeating-linear-gradient(90deg, #e3e4e8 0, #f8f8fa 25px, #caced7 26px); }
+.metal { background: linear-gradient(125deg, #5b6979, #a9b6c3, #4e5868); }
+.green { background: repeating-linear-gradient(75deg, #416348, #719170 4px, #284938 8px); }
+
+@media (max-width: 41rem) {
+  .inspiration-gallery { grid-template-columns: minmax(0, 1fr); }
+}

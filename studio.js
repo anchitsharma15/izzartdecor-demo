@@ -9,6 +9,23 @@ const materials = [
   ["Slatted soffit", "Exterior", "Timber-toned slats follow the angles of the roofline.", "slatted-soffit", 400, 800, 450, "Wood-look slats meeting along a sharply angled soffit"],
   ["Wood-look cladding", "Exterior", "Horizontal boards wrapping an entrance corner.", "exterior-cladding", 400, 800, 600, "Horizontal wood-look cladding on an exterior wall by the front steps"],
   ["Herringbone flooring", "Flooring", "A wood-look floor laid in a herringbone pattern.", "herringbone-floor", 400, 800, 1067, "Sunlit wood-look flooring in a herringbone pattern below a bay of windows"],
+  ["Printed decorative panels", "Wall panels", "Floral artwork shown on swing-out sample panels.", "printed-decorative-panels", 0, 800, 1067, "Floral decorative panel samples on a display rack"],
+  ["Backlit decorative screens", "Surfaces", "Warm light passes through a repeated cut-out pattern.", "illuminated-screens", 0, 768, 1024, "Three amber backlit panels with decorative cut-outs"],
+  ["Wood-look slatted ceiling", "Ceilings", "Closely spaced slats form a continuous ceiling surface.", "wood-look-ceiling", 0, 736, 981, "Narrow wood-look slats across a recessed ceiling"],
+  ["Textured roof profiles", "Exterior", "An angled view of overlapping textured roof samples.", "roof-profile-samples", 0, 800, 704, "Overlapping roof tile profile samples in warm and cool colours"],
+];
+
+const swatches = [
+  ['WPC louvers','Wall panels','wood','Linear wood-effect textures'],
+  ['Charcoal panels','Wall panels','charcoal','Dark and metallic decorative finishes'],
+  ['UV marble sheets','Surfaces','marble','Marble-inspired statements'],
+  ['Stone veneers','Surfaces','stone','Natural stone-inspired texture'],
+  ['Laminates','Woodwork','oak','Decorative woodgrain finishes'],
+  ['PVC ceilings','Ceilings','white','Clean linear ceiling finishes'],
+  ['ACP cladding','Exterior','metal','Architectural metal-look finishes'],
+  ['WPC decking','Exterior','wood','Outdoor wood-effect surfaces'],
+  ['SPC flooring','Flooring','oak','Wood-look flooring'],
+  ['Artificial greenery','Exterior','green','Green decorative accents'],
 ];
 const filters=['All','Wall panels','Surfaces','Woodwork','Ceilings','Exterior','Flooring'];
 
@@ -35,6 +52,7 @@ solutionButtons.forEach(button => button.addEventListener('click', () => {
 
 const materialTabs = document.querySelector('#tabs');
 const materialsGrid = document.querySelector('#materials-grid');
+const swatchesGrid = document.querySelector('#swatches-grid');
 materialTabs.innerHTML = filters.map(filter =>
   '<button type="button" aria-pressed="false">' + filter + '</button>'
 ).join('');
@@ -48,10 +66,18 @@ function setFilter(filter) {
       <article class="material item-enter" style="--item:${index}">
         <div class="material-media">
           <img class="photo-${slug}" src="gallery/${slug}-800.webp"
-            srcset="gallery/${slug}-400.webp ${smallWidth}w, gallery/${slug}-800.webp ${width}w"
+            srcset="${smallWidth ? `gallery/${slug}-400.webp ${smallWidth}w, ` : ''}gallery/${slug}-800.webp ${width}w"
             sizes="(max-width: 21rem) 89vw, (max-width: 41rem) 44vw, (max-width: 51rem) 29vw, 320px"
             width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">
         </div>
+        <h3>${title}</h3>
+        <p>${description}</p>
+      </article>
+    `).join('');
+  swatchesGrid.innerHTML = swatches.filter(swatch => filter === 'All' || swatch[1] === filter)
+    .map(([title, , pattern, description]) => `
+      <article class="material">
+        <div class="material-media swatch ${pattern}" aria-hidden="true"></div>
         <h3>${title}</h3>
         <p>${description}</p>
       </article>
@@ -62,6 +88,51 @@ setFilter('All');
 materialTabs.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (button && button.getAttribute('aria-pressed') !== 'true') setFilter(button.textContent);
+});
+
+const projectFilters = document.querySelector('#project-filters');
+const projectCards = [...document.querySelectorAll('#project-grid .project-card')];
+const moreProjects = document.querySelector('#more-projects');
+const projectCount = document.querySelector('#project-count');
+const projectsPerPage = 8;
+let projectFilter = 'All';
+let projectsToShow = projectsPerPage;
+
+function updateProjectGallery() {
+  let matching = 0;
+  projectCards.forEach(card => {
+    if (projectFilter !== 'All' && card.dataset.projectKind !== projectFilter) {
+      card.hidden = true;
+      return;
+    }
+    matching += 1;
+    card.hidden = matching > projectsToShow;
+  });
+  projectCount.textContent = `Showing ${Math.min(projectsToShow, matching)} of ${matching} photos`;
+  moreProjects.hidden = matching <= projectsToShow;
+}
+
+projectFilters.hidden = false;
+updateProjectGallery();
+projectFilters.addEventListener('click', event => {
+  const button = event.target.closest('[data-project-filter]');
+  if (!button || button.dataset.projectFilter === projectFilter) return;
+  projectFilter = button.dataset.projectFilter;
+  projectsToShow = projectsPerPage;
+  projectFilters.querySelectorAll('button').forEach(filter => {
+    filter.setAttribute('aria-pressed', filter === button);
+  });
+  updateProjectGallery();
+});
+moreProjects.addEventListener('click', () => {
+  const previouslyVisible = projectCards.filter(card => !card.hidden);
+  projectsToShow += projectsPerPage;
+  updateProjectGallery();
+  const firstNewCard = projectCards.find(card => !card.hidden && !previouslyVisible.includes(card));
+  if (firstNewCard) {
+    firstNewCard.tabIndex = -1;
+    firstNewCard.focus();
+  }
 });
 
 const menu = document.querySelector('.menu');

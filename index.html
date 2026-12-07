@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f2f4f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13161e" media="(prefers-color-scheme: dark)"><meta name="description" content="Izzart Decor — interior and exterior material sourcing and site execution in Dharamshala, Kangra."><title>Izzart Decor | Interior. Exterior. Execution.</title><link rel="stylesheet" href="studio.css?v=project-gallery"></head><body id="home">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f2f4f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#13161e" media="(prefers-color-scheme: dark)"><meta name="description" content="Izzart Decor — interior and exterior material sourcing and site execution in Dharamshala, Kangra."><title>Izzart Decor | Interior. Exterior. Execution.</title><link rel="stylesheet" href="studio.css?v=gallery-collection"></head><body id="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="nav-shell">
@@ -36,10 +36,17 @@
 <section class="wrap project-section" id="projects" aria-labelledby="projects-title">
   <div class="section-head">
     <div><div class="eyebrow">Projects</div><h2 id="projects-title">See the finishes in place.</h2></div>
-    <p>From a bedroom feature wall to an outdoor canopy, explore how finishes look at room and building scale.</p>
+    <p>Browse interiors, exteriors and installation details.</p>
   </div>
-  <div class="project-gallery">
-    <article class="project-card">
+  <div class="tabs" id="project-filters" role="group" aria-label="Filter project photographs" hidden>
+    <button type="button" data-project-filter="All" aria-pressed="true">All</button>
+    <button type="button" data-project-filter="Interior" aria-pressed="false">Interiors</button>
+    <button type="button" data-project-filter="Exterior" aria-pressed="false">Exteriors</button>
+    <button type="button" data-project-filter="In progress" aria-pressed="false">In progress</button>
+  </div>
+  <p class="gallery-status" id="project-count" aria-live="polite"></p>
+  <div class="project-gallery" id="project-grid">
+    <article class="project-card" data-project-kind="Exterior">
       <div class="project-media"><img class="photo-residential-exterior" src="gallery/residential-exterior-1500.webp" srcset="gallery/residential-exterior-640.webp 640w, gallery/residential-exterior-1500.webp 1500w" sizes="(max-width: 41rem) 92vw, (max-width: 95rem) 45vw, 640px" width="1500" height="1125" alt="A residential exterior with a glass balcony over a timber-toned soffit and stone-clad columns" loading="lazy" decoding="async"></div>
       <div class="project-copy">
         <p class="eyebrow">Exterior</p>
@@ -47,7 +54,7 @@
         <p>Wood-look soffit, stone columns and a glass balcony.</p>
       </div>
     </article>
-    <article class="project-card">
+    <article class="project-card" data-project-kind="Interior">
       <div class="project-media"><img class="photo-bedroom-feature-wall" src="gallery/bedroom-feature-wall-1500.webp" srcset="gallery/bedroom-feature-wall-640.webp 640w, gallery/bedroom-feature-wall-1500.webp 1500w" sizes="(max-width: 41rem) 92vw, (max-width: 95rem) 45vw, 640px" width="1500" height="1125" alt="Bedroom with a sculptural floral wall panel behind the bed and warm recessed ceiling lighting" loading="lazy" decoding="async"></div>
       <div class="project-copy">
         <p class="eyebrow">Interior</p>
@@ -55,7 +62,7 @@
         <p>A sculptural feature wall, dark panelling and integrated ceiling lighting.</p>
       </div>
     </article>
-    <article class="project-card">
+    <article class="project-card" data-project-kind="Exterior">
       <div class="project-media"><img class="photo-a-frame-cabin" src="gallery/a-frame-cabin-1500.webp" srcset="gallery/a-frame-cabin-640.webp 640w, gallery/a-frame-cabin-1500.webp 960w" sizes="(max-width: 41rem) 92vw, (max-width: 95rem) 45vw, 640px" width="960" height="1280" alt="A-frame building with a timber-toned outline and a tall glazed front" loading="lazy" decoding="async"></div>
       <div class="project-copy">
         <p class="eyebrow">Exterior</p>
@@ -63,7 +70,7 @@
         <p>An A-frame profile with timber-toned trim and full-height glazing.</p>
       </div>
     </article>
-    <article class="project-card">
+    <article class="project-card" data-project-kind="Exterior">
       <div class="project-media"><img class="photo-terrace-canopy" src="gallery/terrace-canopy-1500.webp" srcset="gallery/terrace-canopy-640.webp 640w, gallery/terrace-canopy-1500.webp 1500w" sizes="(max-width: 41rem) 92vw, (max-width: 95rem) 45vw, 640px" width="1500" height="1500" alt="Outdoor terrace seating under a black-framed translucent canopy" loading="lazy" decoding="async"></div>
       <div class="project-copy">
         <p class="eyebrow">Exterior</p>
@@ -71,13 +78,170 @@
         <p>A metal-framed canopy over an outdoor seating area.</p>
       </div>
     </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-timber-lighting" src="gallery/timber-lighting-1100.webp" width="1100" height="825" alt="Recessed lighting around a timber-toned ceiling and sculptural panel." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Timber ceiling and feature wall</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-pitched-roof-house" src="gallery/pitched-roof-house-1100.webp" width="1100" height="825" alt="Layered rooflines, tiled awnings and a planted courtyard." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Pitched-roof residence</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-timber-guest-room" src="gallery/timber-guest-room-1100.webp" width="1100" height="620" alt="Warm wall panels, wall lights and a simple bed alcove." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Timber-lined guest room</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-porch-ceiling" src="gallery/porch-ceiling-1100.webp" width="1100" height="825" alt="Long runs of timber-toned slats beneath a covered porch." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Slatted porch ceiling</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-tv-wall" src="gallery/tv-wall-1100.webp" width="968" height="965" alt="A dark fluted frame around a light media panel with blue lighting." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Backlit media wall</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-balcony-facade" src="gallery/balcony-facade-1100.webp" width="1100" height="619" alt="A long glass balcony, projecting roof and vertical accents." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Balcony and facade</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-curved-ceiling" src="gallery/curved-ceiling-1100.webp" width="1100" height="1100" alt="Curved fluted panels outlined by warm indirect lighting." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Curved ceiling with cove lighting</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-decorative-railing" src="gallery/decorative-railing-1100.webp" width="1100" height="618" alt="Tree-patterned panels beneath a simple horizontal rail." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Decorative metal railing</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-blue-cabinetry" src="gallery/blue-cabinetry-1100.webp" width="1040" height="780" alt="Blue base units, timber-toned wall cabinets and a tiled splashback." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Two-tone kitchen cabinetry</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-hillside-roofline" src="gallery/hillside-roofline-1100.webp" width="1100" height="1100" alt="A dark pitched roof over cream walls and stone-look cladding." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Hillside roofline</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-media-unit" src="gallery/media-unit-1100.webp" width="736" height="981" alt="An inset wall unit with open shelving and overhead lighting." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Framed media unit</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-gated-residence" src="gallery/gated-residence-1100.webp" width="1040" height="780" alt="Timber-toned gates below a balcony and patterned facade panel." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Gate and entrance elevation</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-vertical-facade" src="gallery/vertical-facade-1100.webp" width="673" height="1485" alt="Tall glazed openings framed by stone-grey and timber-toned surfaces." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Vertical facade framing</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Exterior">
+      <div class="project-media"><img class="photo-wood-look-elevation" src="gallery/wood-look-elevation-1100.webp" width="1100" height="825" alt="Broad horizontal cladding framed by contrasting white bands." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Exterior</p>
+        <h3>Wood-look front elevation</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Interior">
+      <div class="project-media"><img class="photo-backlit-niche" src="gallery/backlit-niche-1100.webp" width="885" height="1280" alt="A patterned illuminated panel above a display ledge." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">Interior</p>
+        <h3>Backlit decorative niche</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="In progress">
+      <div class="project-media"><img class="photo-upper-facade-in-progress" src="gallery/upper-facade-in-progress-1100.webp" width="1100" height="1467" alt="Timber-toned facade trim and a projecting soffit under installation." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">In progress</p>
+        <h3>Upper facade installation</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="In progress">
+      <div class="project-media"><img class="photo-commercial-facade-in-progress" src="gallery/commercial-facade-in-progress-1100.webp" width="1100" height="825" alt="Scaffolding along a long multi-storey building frontage." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">In progress</p>
+        <h3>Scaffolded facade installation</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="In progress">
+      <div class="project-media"><img class="photo-canopy-in-progress" src="gallery/canopy-in-progress-1100.webp" width="1100" height="825" alt="A linear soffit being fitted beneath a steel-framed canopy." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <p class="eyebrow">In progress</p>
+        <h3>Canopy soffit installation</h3>
+      </div>
+    </article>
+  </div>
+  <button class="btn outline more-photos" type="button" id="more-projects" aria-controls="project-grid" hidden>Show more photos</button>
+</section>
+<section class="wrap inspiration-section" aria-labelledby="inspiration-title">
+  <div class="section-head">
+    <div><h2 id="inspiration-title">Design inspiration.</h2></div>
+    <p>Illustrative ideas for entrances, storage and outdoor spaces.</p>
+  </div>
+  <div class="project-gallery inspiration-gallery">
+    <article class="project-card" data-project-kind="Design inspiration">
+      <div class="project-media"><img class="photo-pergola-concept" src="gallery/pergola-concept-900.webp" width="900" height="962" alt="A pergola with patterned uprights and integrated warm lighting." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <h3>Lattice pergola</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Design inspiration">
+      <div class="project-media"><img class="photo-entry-partition-concept" src="gallery/entry-partition-concept-900.webp" width="900" height="1162" alt="A timber-toned partition frames a wide opening and lit display shelves." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <h3>Backlit entrance partition</h3>
+      </div>
+    </article>
+    <article class="project-card" data-project-kind="Design inspiration">
+      <div class="project-media"><img class="photo-sliding-wardrobe-concept" src="gallery/sliding-wardrobe-concept-900.webp" width="900" height="1049" alt="A built-in wardrobe with curved colour blocks and a timber accent." loading="lazy" decoding="async"></div>
+      <div class="project-copy">
+        <h3>Sliding wardrobe</h3>
+      </div>
+    </article>
   </div>
 </section>
-<section class="finish-section" id="materials"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Materials & finishes</div><h2>Texture changes everything.</h2></div><p>Explore samples and installed finishes by application.</p></div><div class="tabs" role="group" aria-label="Filter material collections" id="tabs"></div><div class="materials" id="materials-grid" aria-live="polite"></div><p class="fine-print">Product specifications and availability are confirmed during consultation.</p></div></section>
+<section class="finish-section" id="materials"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Materials & finishes</div><h2>Texture changes everything.</h2></div><p>Explore samples and installed finishes by application.</p></div><div class="tabs" role="group" aria-label="Filter material collections" id="tabs"></div><h3 class="collection-title">Finish photographs</h3>
+  <div class="materials" id="materials-grid" aria-live="polite"></div>
+  <h3 class="collection-title">Illustrative swatches</h3>
+  <div class="materials" id="swatches-grid" aria-live="polite"></div>
+  <p class="fine-print">Finish photographs show samples and installed examples. Swatches illustrate colours and textures. Product specifications and availability are confirmed during consultation.</p></div></section>
 <section class="wrap" id="process"><div class="process-heading"><div class="eyebrow">How we work</div><h2>From idea to <em>installation.</em></h2></div><div class="steps"><details class="step" name="project-process" open><summary><span class="step-number">01</span><span class="step-title">Site assessment</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Understand the space, priorities and project requirements.</p></div></details><details class="step" name="project-process"><summary><span class="step-number">02</span><span class="step-title">Material selection</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Explore suitable finish families, textures and applications.</p></div></details><details class="step" name="project-process"><summary><span class="step-number">03</span><span class="step-title">Scope & estimate</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Agree on the work involved and prepare a project-specific quotation.</p></div></details><details class="step" name="project-process"><summary><span class="step-number">04</span><span class="step-title">Procurement</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Source the materials required for the agreed scope.</p></div></details><details class="step" name="project-process"><summary><span class="step-number">05</span><span class="step-title">Site execution</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Coordinate our workforce and carry out installation on site.</p></div></details><details class="step" name="project-process"><summary><span class="step-number">06</span><span class="step-title">Finishing</span><span class="step-mark" aria-hidden="true"></span></summary><div class="step-body"><p>Complete the finishing details and hand over the transformed space.</p></div></details></div></section>
 <section class="split"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600&q=85&fit=crop" alt="Illustrative residential interior inspiration" loading="lazy"><div><h2>Designed for everyday living.</h2><p>Homes, villas, hotels, resorts, homestays, restaurants, offices and retail spaces — every property has a different story. Let us understand yours.</p><a class="btn" href="#contact">Tell us about your space</a><p class="fine-print">Design inspiration.</p></div></section>
 <section class="wrap contact" id="contact"><div><div class="eyebrow">Let's talk</div><h2>Start your next project.</h2><p>Tell us about your space to start a WhatsApp conversation about materials, installation or a site visit.</p><p><strong>Based in Narwana, Dharamshala–Kangra, Himachal Pradesh.</strong></p><p class="notice"><a class="contact-link" href="https://wa.me/918591777738" target="_blank" rel="noopener noreferrer">WhatsApp +91 85917 77738</a></p></div><form id="enquiry"><div class="field"><label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="Full name"></div><div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" required autocomplete="tel" placeholder="Phone number"></div><div class="field"><label for="location">Project location</label><input id="location" required placeholder="Town or locality"></div><div class="field"><label for="type">Project type</label><select id="type" required><option value="">Select a solution</option><option>Interior</option><option>Exterior</option><option>Interior and exterior</option><option>Material enquiry</option></select></div><div class="field full"><label for="details">Tell us about your project</label><textarea id="details" required rows="4" placeholder="What would you like to transform?"></textarea></div><button class="btn full" type="submit">Continue to WhatsApp</button><p class="form-note full">WhatsApp opens with your enquiry filled in. Review it there and tap Send.</p><div id="result" class="full" hidden><textarea id="brief" aria-label="Generated enquiry brief" readonly rows="6" class="brief"></textarea><div class="actions"><a class="btn" id="whatsapp" target="_blank" rel="noopener noreferrer">Open WhatsApp again</a><button type="button" class="btn outline" id="copy">Copy brief</button><button type="button" class="btn outline" id="download">Download brief</button></div><p id="status" role="status"></p></div></form></section>
 </main>
 <footer><div><div class="logo">izzart<span>decor</span></div><p class="small footer-tagline">Interior. Exterior. Execution.</p></div><div><p class="label">Explore</p><p><a href="#solutions">Solutions</a> · <a href="#projects">Projects</a> · <a href="#materials">Materials</a> · <a href="#contact">Contact</a></p></div><div><p class="label">Location</p><p>Dharamshala–Kangra, Himachal Pradesh</p><p class="small">© Izzart Decor</p></div><div class="maintenance-credit"><span>Website maintained by</span><a href="https://arunodaycare.com/" target="_blank" rel="noopener"><img src="arunodaycare-maintenance.png" alt="ArunodayCare" width="600" height="300" loading="lazy" decoding="async"></a></div></footer>
-<script src="studio.js?v=project-gallery" defer></script>
+<script src="studio.js?v=gallery-collection" defer></script>
 </body></html>
