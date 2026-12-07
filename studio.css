@@ -319,20 +319,43 @@ img { display: block; width: 100%; object-fit: cover; }
 .material { overflow: hidden; border-radius: 1.15rem; padding: .4rem .4rem 1rem; }
 .material h3, .material p { margin-inline: .5rem; }
 .material p { font-size: .9375rem; }
-.swatch {
-  height: clamp(6rem, 13vw, 11rem);
+/* Gallery photographs keep a consistent frame while preserving their native detail. */
+.project-section { padding-top: 0; }
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.5rem);
+}
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.project-media, .material-media {
+  overflow: hidden;
+  background: var(--surface-raised);
+}
+.project-media { aspect-ratio: 4 / 3; }
+.project-media img, .material-media img {
+  height: 100%;
+  transition: transform .65s var(--ease);
+}
+.project-media .photo-a-frame-cabin { object-position: center 34%; }
+.project-copy { padding: clamp(1rem, 2.5vw, 1.75rem); }
+.project-copy h3 { font-size: clamp(1.3rem, 2.5vw, 2rem); }
+.project-copy p:last-child { margin-top: .55rem; color: var(--muted); }
+.material-media {
+  height: clamp(7.8rem, 16vw, 13rem);
   margin-bottom: .85rem;
   border-radius: .8rem;
-  transition: filter .35s var(--ease);
 }
-.wood { background: repeating-linear-gradient(90deg, #9d7050 0 6px, #d0a982 7px 13px, #634232 15px 21px); }
-.marble { background: linear-gradient(126deg, #f4f1ec 15%, #e0d9d1 30%, #9b8e87 31%, #f5f2ee 32%, #dad5ce 53%, #a9a2a3 54%, #ebe7e4 56%); }
-.stone { background: repeating-linear-gradient(0deg, #8b857d 0, #aaa39b 23px, #c8beb1 26px, #776f65 29px); }
-.charcoal { background: repeating-linear-gradient(90deg, #393e45 0, #666c73 12px, #15191d 15px, #333841 19px); }
-.oak { background: repeating-linear-gradient(3deg, #b78b67, #e1c5a4 5px, #cca685 9px, #a27a58 11px); }
-.white { background: repeating-linear-gradient(90deg, #e3e4e8 0, #f8f8fa 25px, #caced7 26px); }
-.metal { background: linear-gradient(125deg, #5b6979, #a9b6c3, #4e5868); }
-.green { background: repeating-linear-gradient(75deg, #416348, #719170 4px, #284938 8px); }
+.material-media .photo-fluted-stair-wall { object-position: center 30%; }
+.material-media .photo-herringbone-floor { object-position: center 70%; }
+@media (max-width: 41rem) {
+  .project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .project-media .photo-a-frame-cabin { object-position: center 21%; }
+}
 
 .steps, .contact form { border-radius: var(--radius); }
 .steps { padding: .4rem clamp(.85rem, 2.2vw, 1.5rem); }
@@ -455,7 +478,7 @@ footer a { color: var(--accent); text-decoration: underline; text-underline-offs
 
 @media (hover: hover) {
   .solution:hover img { transform: scale(1.05); }
-  .material:hover .swatch { filter: saturate(1.18) contrast(1.06); }
+  .project-card:hover img, .material:hover img { transform: scale(1.035); }
 }
 
 @media (max-width: 51rem) {
@@ -516,7 +539,7 @@ footer a { color: var(--accent); text-decoration: underline; text-underline-offs
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .solution:hover img, .btn:active, .menu:active, .tabs button:active, .solution button:active { transform: none; }
+  .solution:hover img, .project-card:hover img, .material:hover img, .btn:active, .menu:active, .tabs button:active, .solution button:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .nav-shell, .nav.open {
